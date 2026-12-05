@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2a0e0a">
+<title>Любимая библиотека — читайте онлайн и заказывайте печатные книги</title>
+<link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Montserrat:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div id="bgtex"></div><i class="corner c1"></i><i class="corner c4"></i><div id="words"></div>
+<header><div class="wrap bar">
+<button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><img src="logo.png" alt=""></button>
+<a class="brand" href="#home" data-go="home"><img src="logo.png" alt=""><span>Любимая библиотека</span></a>
+<nav id="nav"><a href="#library">Библиотека</a><a href="#plans">Подписка</a><a href="#sale">Акция</a><a href="#authors">Авторы</a><a href="#readers">Читатели</a><a href="#faq">Вопросы</a></nav>
+<button class="btn sm" id="regBtn">Регистрация</button>
+<div class="acc"><button class="avatar" id="avBtn" aria-label="Аккаунт" aria-expanded="false"><img src="avatar.png" alt=""></button>
+<div class="menu" id="menu"><b id="hello">Мой аккаунт</b>
+<button data-act="reg" id="mReg">Регистрация</button>
+<button data-act="fav">Избранное (<span id="favN">0</span>)</button>
+<button data-go="plans">Подписка: <span id="planN">Бесплатная</span></button>
+<button data-go="stats">Прочитанное</button>
+<button data-go="catalog">Весь каталог</button>
+<button data-act="out" id="mOut" hidden>Выйти</button></div></div>
+</div></header>
+<main>
+<div id="home"><div class="wrap">
+<section class="blk hero" id="top"><div>
+<span class="pill">ЧИТАЕМ ВМЕСТЕ</span>
+<h1 class="ttl">Любимая<em>библиотека</em></h1>
+<p>Читайте онлайн, собирайте избранное и получайте любимые книги в печатном виде вместе с закладкой и постером.</p>
+<a class="btn" href="#catalog" data-go="catalog">Открыть библиотеку</a> <a class="btn ghost" href="#plans">Выбрать подписку</a></div>
+<div class="heroimg"><img src="moon.png" alt=""></div>
+<img class="flw" src="flower_magnolia.png" style="left:-30px;bottom:-30px;width:170px" alt="">
+</section>
+<div class="lace"></div>
+<div class="layout">
+<div class="col">
+<section class="blk" id="library"><h2 class="ttl">Наша<em>библиотека</em></h2>
+<div class="lib"><div class="collage" id="collage" role="button" tabindex="0" aria-label="Открыть каталог"></div>
+<div><div class="big">100 000+</div><p>книг: классика, детективы, романы и философия.</p><a class="btn ghost sm" href="#catalog" data-go="catalog">Весь каталог</a></div></div></section>
+
+<section class="blk" id="stats"><h2 class="ttl">Ваше<em>чтение</em></h2>
+<div class="charts"><div><h3>Прочитанное за месяц</h3><div id="chM"></div><p class="info" id="inM">Нажмите на столбец, чтобы увидеть книги.</p></div>
+<div><h3>Прочитанное за год</h3><div id="chY"></div><p class="info" id="inY">Нажмите на столбец, чтобы увидеть книги.</p></div></div></section>
+
+<section class="blk light" id="sale"><div class="promo"><img class="mag" src="mag.jpg" alt="Пример журнала в подарок">
+<div><h2 class="ttl">Новогодняя<em>акция −20%</em></h2><p>Скидка на покупку любой подписки и персональный журнал в подарок, для себя или любимого человека. Обложка с вашим фото, как на примере.</p>
+<div class="cd" id="cd"></div><a class="btn dark" href="#plans">Купить со скидкой</a></div></div>
+<img class="flw" src="flower_rose.png" style="right:-26px;top:-26px;width:150px" alt=""></section>
+
+<section class="blk" id="authors"><h2 class="ttl">Мнение<em>авторов</em></h2>
+<div class="grid2" id="authBox"></div></section>
+
+<section class="blk" id="readers"><h2 class="ttl">Мнение<em>читателей</em></h2>
+<div class="grid2"><div class="q">«Очень уютное место. Читаю по вечерам, а любимые книги приходят домой с закладкой!»<small>Элина</small></div>
+<div class="q">«Каждая подборка пропитана особым вайбом. Спасибо за эмоции!»<small>Катя</small></div>
+<div class="q wide">«Наконец-то всё в одном месте: читаю онлайн, а лучшие книги заказываю в печати.»<small>Матвей</small></div></div></section>
+
+<section class="blk" id="playlist"><h2 class="ttl">Плейлист<em>для отличного чтения</em></h2>
+<div class="player"><button class="disc" id="disc" aria-label="Включить плейлист"><img src="vinyl.png" alt=""></button><div style="flex:1"><div id="plTxt">Нажмите на диск, чтобы включить</div><div class="prog"><i id="pg"></i></div></div></div></section>
+</div>
+<aside class="col">
+<section class="blk" id="plans"><h2 class="ttl sm">Подписка</h2><p class="note">Новогодняя скидка −20% на покупку</p><div id="planList"></div></section>
+<section class="blk" id="propose"><h2 class="ttl sm">Предложить<em>свою книгу</em></h2>
+<form id="pf" novalidate>
+<label>Ваше имя<input id="pn" autocomplete="name" placeholder="Анна"><span class="err"></span></label>
+<label>Телефон<input id="pc" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (9__) ___-__-__"><span class="err"></span></label>
+<label>Название книги<input id="pb" placeholder="Название"><span class="err"></span></label>
+<label>Автор<input id="pa" placeholder="Имя автора"><span class="err"></span></label>
+<label>О книге<textarea id="pm" placeholder="Коротко, по желанию"></textarea></label>
+<button class="btn full" type="submit">Отправить заявку</button></form></section>
+</aside></div>
+<div class="lace"></div>
+<section class="blk" id="faq"><h2 class="ttl">Основные<em>вопросы</em></h2>
+<details><summary>Можно ли купить непрочитанную книгу?</summary><p>Нет. Заказать печатное издание можно только после того, как вы прочитали книгу онлайн.</p></details>
+<details><summary>Можно ли заказать книгу, прочитанную в прошлом месяце?</summary><p>Нет, если в текущем месяце вы уже прочитали хотя бы одну книгу. Тогда заказывать можно только книги этого месяца.</p></details>
+<details><summary>Что идёт в подарок к книгам?</summary><p>Мерч: закладка и на выбор фото-постер или акриловая статуэтка.</p></details>
+<details><summary>Что получают авторы?</summary><p>50% от стоимости каждой проданной книги и бесплатную базовую подписку либо скидку −20% на остальные подписки.</p></details></section>
+</div></div>
+
+<div id="catalog" hidden><div class="wrap"><section class="blk">
+<a href="#home" data-go="home">← На главную</a>
+<h1 class="ttl">Каталог</h1>
+<div class="tools"><input id="q" placeholder="Поиск по названию или автору" aria-label="Поиск"><label class="chk"><input type="checkbox" id="onlyFav">Только избранное</label></div>
+<p class="note" id="cnt"></p><div class="list" id="list"></div></section></div></div>
+<div id="checkout" hidden><div class="wrap"><section class="blk">
+<a href="#plans" data-go="plans">← К подпискам</a>
+<h1 class="ttl">Оформление<em>подписки</em></h1>
+<div class="ckgrid"><div class="plan sel" id="ckSum"></div>
+<form id="cf" novalidate>
+<label>Имя<input id="cn" autocomplete="given-name" placeholder="Анна"><span class="err"></span></label>
+<label>Телефон<input id="cp" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (9__) ___-__-__"><span class="err"></span></label>
+<label>E-mail для чека<input id="ce" type="email" autocomplete="email" placeholder="name@mail.ru"><span class="err"></span></label>
+<label>Номер карты<input id="cc" inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000"><span class="err"></span></label>
+<div class="two"><label>Срок действия<input id="cx" inputmode="numeric" autocomplete="cc-exp" placeholder="ММ/ГГ"><span class="err"></span></label>
+<label>CVC<input id="cv" type="password" inputmode="numeric" autocomplete="cc-csc" maxlength="3" placeholder="•••"><span class="err"></span></label></div>
+<label class="chk"><input type="checkbox" id="ck">Согласна с условиями подписки и ежемесячным списанием</label><span class="err" id="cke"></span>
+<button class="btn full" type="submit" id="payBtn">Оплатить</button>
+<p class="note">Демо-режим: деньги не списываются, данные карты никуда не отправляются. Для настоящих платежей нужно подключить платёжный сервис.</p></form></div></section></div></div>
+</main>
+<footer><div class="wrap">© 2026 Любимая библиотека. Все права защищены.</div></footer>
+
+<div class="modal" id="modal"><div class="blk mbox" role="dialog" aria-modal="true"><img id="mi" alt=""><div><h2 id="mt"></h2><div id="ma" class="note"></div><p id="md"></p>
+<div class="mbtn"><button class="btn sm" id="bRead">Читать</button><button class="btn ghost sm" id="bFav">В избранное</button><button class="btn ghost sm" id="bOrd">Заказать</button><button class="btn ghost sm" id="bX">Закрыть</button></div></div></div></div>
+
+<div class="modal" id="regM"><div class="blk rbox" role="dialog" aria-modal="true" aria-labelledby="rt">
+<h2 class="ttl" id="rt">Регистрация</h2>
+<form id="rf" novalidate>
+<label>Имя<input id="rn" autocomplete="given-name" placeholder="Анна"><span class="err"></span></label>
+<label>Телефон<input id="rp" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (9__) ___-__-__"><span class="err"></span></label>
+<label>E-mail<input id="re" type="email" autocomplete="email" placeholder="name@mail.ru"><span class="err"></span></label>
+<label>Пароль<span class="pw"><input id="rw" type="password" autocomplete="new-password" placeholder="Не короче 8 символов"><button type="button" class="eye" id="eye" aria-label="Показать пароль">👁</button></span><span class="err"></span></label>
+<label>Повторите пароль<input id="rw2" type="password" autocomplete="new-password"><span class="err"></span></label>
+<label class="chk"><input type="checkbox" id="rc">Согласна с условиями и обработкой персональных данных</label><span class="err" id="rce"></span>
+<button class="btn full" type="submit">Создать аккаунт</button>
+<button class="btn ghost full" type="button" id="rx">Закрыть</button></form></div></div>
+<div id="toast" role="status"></div>
+<script src="script.js"></script>
+</body></html>
