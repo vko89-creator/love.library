@@ -1,4 +1,4 @@
-/* Любимая библиотека */
+﻿/* Любимая библиотека */
 const A={b:Array.from({length:22},(_,i)=>`book${String(i+1).padStart(2,"0")}.jpg`)};
 const B=[
 ["451° по Фаренгейту","Рэй Брэдбери","Мир, где книги запрещены и сжигаются, а пожарный начинает сомневаться в своей работе."],
@@ -46,6 +46,7 @@ const toast=m=>{const t=$("#toast");t.textContent=m;t.style.display="block";clea
 function go(h){$("#menu").classList.remove("on");$("#nav").classList.remove("open");if(location.hash!=="#"+h)location.hash=h;else route()}
 function route(){const h=location.hash.slice(1),c=h==="catalog";$("#home").hidden=c;$("#catalog").hidden=!c;if(c){renderCat();scrollTo(0,0)}else if(h&&h!=="home"){const e=document.getElementById(h);e&&e.scrollIntoView()}else scrollTo(0,0)}
 addEventListener("hashchange",route);
+
 /* charts */
 function bars(el,lab,val,sel,key){const m=Math.max(3,...val),w=300/lab.length;let s='<svg viewBox="0 0 300 150" role="img" aria-label="Диаграмма">';
 val.forEach((v,i)=>{const h=v/m*90,x=i*w+2,bw=w-4;s+=`<g data-s="${key}${i}" class="${sel===i?"on":""}" tabindex="0" role="button" aria-label="${lab[i]}: ${v}"><rect class="slot" x="${x}" y="10" width="${bw}" height="115" rx="6"/><rect x="${x+bw*.2}" y="${122-h}" width="${bw*.6}" height="${h}" rx="3" fill="#d8b8a0"/><text class="v" x="${x+bw/2}" y="${116-h}" text-anchor="middle">${v||""}</text><text x="${x+bw/2}" y="143" text-anchor="middle">${lab[i]}</text></g>`});
@@ -58,6 +59,7 @@ if(t==="m"){selM=i;list=reads.filter(r=>inM(r)&&r.w===i);lab=`${MN[CM]}, нед�
 charts();$(t==="m"?"#inM":"#inY").innerHTML=list.length?`<b>${lab}:</b> `+list.map(r=>`«${B[r.i][0]}», ${B[r.i][1]}`).join("; "):`<b>${lab}:</b> прочитанных книг нет.`}
 document.addEventListener("click",e=>{const g=e.target.closest("[data-s]");if(g)show(g.dataset.s)});
 document.addEventListener("keydown",e=>{const g=e.target.closest&&e.target.closest("[data-s]");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();show(g.dataset.s)}});
+
 /* render */
 function upd(){$("#favN").textContent=fav.length;$("#planN").textContent=PL.find(p=>p.id===plan).n;
 $("#planList").innerHTML=PL.map(p=>`<div class="plan ${p.id===plan?"sel":""}"><h3>${p.n}</h3><div class="pr">${p.p?`<s>${p.p} ₽</s> ${Math.round(p.p*.8)} ₽ в месяц`:"0 ₽"}</div><ul>${p.l.map(x=>`<li>${x}</li>`).join("")}</ul><button class="btn sm" data-p="${p.id}">${p.id===plan?"Выбрано":(p.p?"Оформить подписку":"Выбрать")}</button></div>`).join("");
@@ -69,6 +71,7 @@ $("#list").innerHTML=r.map(i=>`<button class="row" data-i="${i}"><img src="${A.b
 function canOrder(i){const r=reads.find(x=>x.i===i);if(!r)return"Сначала прочитайте книгу: непрочитанные книги заказать нельзя";
 if(!inM(r)&&reads.some(inM))return"Эту книгу вы прочитали в прошлом месяце, а в этом уже есть прочитанные. Заказать её нельзя";
 return plan==="gift"||plan==="prem"?"Печатное издание заказано бесплатно, мерч в подарок":"Печатное издание входит в подписки «Подарочная» и «Премиум»"}
+
 /* events */
 document.addEventListener("click",e=>{const t=e.target,r=t.closest(".row"),g=t.closest("[data-go]"),a=t.closest("[data-act]");
 if(r)openBook(+r.dataset.i);
@@ -87,6 +90,7 @@ $("#bRead").onclick=()=>{if(!reads.some(r=>r.i===cur)){reads.push({i:cur,y:CY,m:
 $("#bOrd").onclick=()=>toast(canOrder(cur));
 $("#q").oninput=renderCat;$("#onlyFav").onchange=renderCat;
 $("#collage").onclick=()=>go("catalog");$("#collage").onkeydown=e=>{if(e.key==="Enter")go("catalog")};
+
 /* validation */
 const NAME=v=>{v=v.trim();return v.length<3?"Имя должно быть длиннее двух символов":!/^[A-Za-zА-Яа-яЁё][A-Za-zА-Яа-яЁё\s'’-]*$/.test(v)?"Имя может содержать только буквы":""};
 const PHONE=v=>{let d=v.replace(/\D/g,"");if(d.length===11&&(d[0]==="7"||d[0]==="8"))d=d.slice(1);return d.length===10&&d[0]==="9"&&!/(\d)\1{6,}/.test(d)?"":"Введите настоящий российский номер: +7 (9XX) XXX-XX-XX"};
@@ -106,6 +110,7 @@ const c=$("#rc").checked;$("#rce").textContent=c?"":"Нужно согласие
 if(!r.every(Boolean)||!c)return;
 user={name:$("#rn").value.trim().split(/\s+/)[0],phone:$("#rp").value,email:$("#re").value.trim()};ss("user",user);acct={name:user.name,phone:user.phone,email:user.email.toLowerCase(),h:hsh($("#rw").value)};ss("acct",acct);
 $("#regM").classList.remove("on");$("#rf").reset();upd();toast(`Добро пожаловать, ${user.name}! Аккаунт создан`);if(pend)openPay()};
+
 /* init */
 $("#collage").innerHTML=[5,0,6,9,3,21,7,17].map(i=>`<img src="${A.b[i]}" alt="${B[i][0]}">`).join("");
 $("#authBox").innerHTML=AU.map(([i,a,t])=>`<div class="q"><b>${a}</b>«${B[i][0]}»: ${t}</div>`).join("");
@@ -138,7 +143,7 @@ const CVC=v=>/^\d{3}$/.test(v)?"":"3 цифры с обратной сторон
 [["cn",NAME],["cp",PHONE],["ce",MAIL],["cc",CARD],["cx",EXP],["cv",CVC]].forEach(([id,fn])=>$("#"+id).addEventListener("blur",()=>chk(id,fn)));
 $("#cf").onsubmit=e=>{e.preventDefault();const r=[chk("cn",NAME),chk("cp",PHONE),chk("ce",MAIL),chk("cc",CARD),chk("cx",EXP),chk("cv",CVC)].every(Boolean);
 const c=$("#ck").checked;$("#cke").textContent=c?"":"Нужно согласие, чтобы продолжить";if(!r||!c)return;
-const p=PL.find(x=>x.id===pend);plan=pend;ss("plan",plan);pend=null;ss("pending",null);$("#cf").reset();upd();$("#payM").classList.remove("on");toast(`Подписка «${p.n}» оформлена (демо-оплата). Приятного чтения!`)};
+const p=PL.find(x=>x.id===pend);plan=pend;ss("plan",plan);pend=null;ss("pending",null);$("#cf").reset();upd();$("#payM").classList.remove("on");toast(`Подписка «${p.n}» оформлена. Приятного чтения!`)};
 
 /* вход / регистрация */
 function openReg(tab,note){tab=tab==="login"?"login":"reg";$("#rf").hidden=tab!=="reg";$("#lf").hidden=tab!=="login";$("#tReg").classList.toggle("on",tab==="reg");$("#tLog").classList.toggle("on",tab==="login");$("#rt").textContent=tab==="reg"?"Регистрация":"Вход";$("#rNote").hidden=!note;$("#regM").classList.add("on");$(tab==="reg"?"#rn":"#li").focus()}
@@ -152,10 +157,12 @@ const dg=v.replace(/\D/g,"").slice(-10),mine=v.toLowerCase()===acct.email||(dg.l
 if(!mine)return se(ei,"Аккаунт с такими данными не найден");
 if(hsh(w)!==acct.h)return se(ew,"Неверный пароль");
 user={name:acct.name,phone:acct.phone,email:acct.email};ss("user",user);$("#regM").classList.remove("on");$("#lf").reset();upd();toast(`С возвращением, ${user.name}!`);if(pend)openPay()};
+
 /* оплата в окне */
 function openPay(){renderCk();$("#payM").classList.add("on")}
 /* читать: окно с мемом */
 function showRead(i){let k;do{k=Math.floor(Math.random()*MEM.length)}while(k===lastMem&&MEM.length>1);lastMem=k;$("#rdI").src=MEM[k];$("#rdB").textContent=`«${B[i][0]}»: книга добавлена в вашу статистику`;$("#modal").classList.remove("on");$("#readM").classList.add("on")}
+
 /* оценка */
 const stars=n=>"★".repeat(n)+"☆".repeat(5-n);
 function myR(){const r=rates[cur];$("#myRate").textContent=r?`Ваша оценка: ${stars(r.s)}`:""}
@@ -165,6 +172,7 @@ $("#stars").onclick=e=>{const b=e.target.closest("[data-st]");if(b){rate=+b.data
 $("#bRate").onclick=()=>{const r=rates[cur];rate=r?r.s:0;paint(rate);$("#rv").value=r?r.t:"";$("#rvc").textContent=`${$("#rv").value.length} / 500`;$("#rtE").textContent="";$("#rtB").textContent=`«${B[cur][0]}», ${B[cur][1]}`;$("#modal").classList.remove("on");$("#rateM").classList.add("on")};
 $("#rv").oninput=()=>$("#rvc").textContent=`${$("#rv").value.length} / 500`;
 $("#rtOk").onclick=()=>{if(!rate)return $("#rtE").textContent="Поставьте оценку: нажмите на звёзды";rates[cur]={s:rate,t:$("#rv").value.slice(0,500)};ss("rates",rates);$("#rateM").classList.remove("on");toast("Спасибо за оценку и отзыв!")};
+
 /* подборки */
 function fillSel(){const s=$("#colSel"),v=s.value;s.innerHTML='<option value="">Все книги</option>'+Object.keys(cols).map(n=>`<option>${n.replace(/</g,"&lt;")}</option>`).join("");s.value=cols[v]?v:""}
 function drawCols(){$("#colList").innerHTML=Object.keys(cols).map((n,i)=>`<label><input type="checkbox" data-c="${i}" ${cols[n].includes(cur)?"checked":""}>${n.replace(/</g,"&lt;")}</label>`).join("")}
@@ -172,6 +180,7 @@ $("#bCol").onclick=()=>{$("#cB").textContent=`«${B[cur][0]}»: выберите
 $("#colNew").onclick=()=>{const n=$("#newCol").value.trim();const m=n.length<2?"Название подборки: минимум 2 символа":cols[n]?"Такая подборка уже есть":"";$("#cE").textContent=m;if(m)return;const keep=[...document.querySelectorAll("#colList input")].filter(x=>x.checked).map(x=>Object.keys(cols)[+x.dataset.c]);cols[n]=[];drawCols();document.querySelectorAll("#colList input").forEach(x=>{if(keep.includes(Object.keys(cols)[+x.dataset.c]))x.checked=true});$("#newCol").value=""};
 $("#colOk").onclick=()=>{const ks=Object.keys(cols);document.querySelectorAll("#colList input").forEach(x=>{const n=ks[+x.dataset.c];cols[n]=cols[n].filter(v=>v!==cur);if(x.checked)cols[n].push(cur)});ss("cols",cols);fillSel();renderCat();$("#colM").classList.remove("on");toast("Подборки обновлены")};
 $("#colSel").onchange=renderCat;fillSel();
+
 /* цитата дня */
 const QS=["Хорошая книга — как тёплый плед: открыл и сразу стало уютнее.","Ещё одна глава — и честное слово, спать.","Лучшее место на свете — уголок дивана с книгой и чаем.","Каждая новая книга — маленькая дверь в другой мир.","Страницы пахнут уютом, а вечер становится добрее.","Книги не торопят: они спокойно ждут на полке, когда ты будешь готов.","Читать — значит дружить с самим собой.","Пусть сегодня будет хотя бы одна страница, которая тебя обнимет.","Закладка знает, где ты остановился, и никогда не осуждает.","Утро становится лучше, если в нём есть чашка кофе и глава из любимой книги.","Дождь за окном — отличный повод открыть новую историю.","Любимая книга — это друг, который всегда рад тебя видеть.","Маленькие радости: свежая книга, мягкий свет и тишина.","Не бойся читать медленно: хорошие истории не убегают.","Сегодняшний день пахнет новыми страницами.","В каждой книге прячется кусочек тепла для тебя.","Пусть тебе сегодня попадётся строчка, которая обрадует сердце.","Книжная полка — самая красивая картина в доме.","Если день был трудным, у тебя есть история, куда можно спрятаться.","Каждый читатель немного волшебник: он оживляет буквы.","Пожелание дня: меньше суеты, больше хороших глав.","Тёплый свет лампы и любимая книга — вот и весь рецепт уюта.","Старые книги хранят тепло рук, которые их листали.","Ты уже молодец, что нашёл время для чтения.","Пусть в твоей стопке «к прочтению» всегда будет что-то особенное.","Сказка на ночь нужна не только детям.","Книга — это маленький отпуск, который помещается в сумку.","Читай то, что радует: у каждой души свой любимый жанр.","Зимний вечер, какао и новая глава: что может быть лучше?","Страница за страницей — и вот ты уже в другом городе, веке и настроении.","Пусть сегодняшний день будет добрым, как финал любимой сказки.","Бережно загнутый уголок страницы — признак настоящей любви к книге.","Хорошие слова согревают лучше шарфа.","Сегодня можно ничего не успеть, кроме одной хорошей книги.","Каждая прочитанная книга делает тебя немного добрее и мудрее.","Пусть тебе сегодня улыбнутся и люди, и страницы.","Любимая книга всегда открывается на самом нужном месте.","Нет ничего уютнее, чем читать, когда рядом мурлычет кот.","Маленький ритуал: одна глава перед сном и спокойные мысли.","Всё лучшее начинается с первой страницы."];
 const dn=Math.round((new Date(now.getFullYear(),now.getMonth(),now.getDate())-new Date(2026,0,1))/864e5);
